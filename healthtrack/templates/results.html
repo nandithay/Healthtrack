@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Your results · HealthTrack AI{% endblock %}
+{% block page %}results{% endblock %}
+{% block content %}
+  <section class="page-heading">
+    <a class="text-link" href="{{ url_for('index') }}">← Start a new check</a>
+    <span class="section-kicker">Your results</span>
+    <h1>Here are three possibilities to explore.</h1>
+    <p>These suggestions can help you organize your questions before speaking with a healthcare professional.</p>
+  </section>
+
+  <div class="results-layout">
+    <section class="results-main" aria-labelledby="matches-title">
+      <div class="results-card">
+        <div class="results-header">
+          <div><span class="section-kicker">Model suggestions</span><h2 id="matches-title">Potential conditions</h2></div>
+          <span class="results-count">Top 3 matches</span>
+        </div>
+        <ol class="result-list">
+          {% for item in predictions %}
+            <li class="result-item">
+              <div class="result-topline">
+                <span class="result-rank">{{ '%02d'|format(loop.index) }}</span>
+                <h3>{{ item.condition|title }}</h3>
+                <strong class="result-score">{{ '%.1f'|format(item.confidence * 100) }}%</strong>
+              </div>
+              <div class="score-track" aria-hidden="true"><span style="width: {{ '%.1f'|format(item.confidence * 100) }}%"></span></div>
+              <span class="score-label">Model confidence</span>
+            </li>
+          {% endfor %}
+        </ol>
+        <p class="score-disclaimer">Scores compare the 22 conditions the model learned from. They are not medical probabilities or a diagnosis.</p>
+      </div>
+
+      <div class="action-card">
+        <div><span class="section-kicker">Keep a copy</span><h2>Save these results</h2><p>Return to them in this browser, or download a PDF report.</p></div>
+        <div class="action-buttons">
+          <button class="button button-primary" type="button" id="save-result">Save result</button>
+          <form action="{{ url_for('report') }}" method="post">
+            <input type="hidden" name="symptoms" value="{{ symptoms }}">
+            <button class="button button-secondary" type="submit">Download PDF report</button>
+          </form>
+        </div>
+        <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="results-aside">
+      <div class="your-input-card">
+        <span class="section-kicker">What you entered</span>
+        <h2>Your symptom description</h2>
+        <p>{{ symptoms }}</p>
+      </div>
+      <div class="next-step-card">
+        <span class="next-step-symbol" aria-hidden="true">+</span>
+        <h2>What next?</h2>
+        <p>Bring your symptoms and these questions to a healthcare professional. They can consider your full history and decide what assessment is appropriate.</p>
+      </div>
+    </aside>
+  </div>
+  <script id="result-data" type="application/json">{{ {'symptoms': symptoms, 'predictions': predictions, 'created_at': created_at}|tojson }}</script>
+{% endblock %}

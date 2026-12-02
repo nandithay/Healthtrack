@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Saved results · HealthTrack AI{% endblock %}
+{% block page %}saved{% endblock %}
+{% block content %}
+  <section class="page-heading saved-heading">
+    <span class="section-kicker">Your space</span>
+    <h1>Saved results</h1>
+    <p>Results you save appear here on this browser. You can remove them at any time.</p>
+  </section>
+  <div id="saved-list" class="saved-list" aria-live="polite"></div>
+  <template id="saved-item-template">
+    <article class="saved-card">
+      <div class="saved-card-top">
+        <div><span class="saved-date"></span><h2>Symptom check</h2></div>
+        <button type="button" class="delete-button">Delete result</button>
+      </div>
+      <p class="saved-symptoms"></p>
+      <ol class="saved-predictions"></ol>
+    </article>
+  </template>
+{% endblock %}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#143b45">
+    <meta name="description" content="HealthTrack AI is an educational symptom suggestion prototype.">
+    <title>{% block title %}HealthTrack AI{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body data-page="{% block page %}{% endblock %}">
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="HealthTrack AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 42 42" fill="none" role="img"><path d="M5 22h9l4-10 7 18 4-8h8" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>HealthTrack <strong>AI</strong></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="{{ url_for('index') }}" {% if request.path == '/' %}aria-current="page"{% endif %}>Check symptoms</a>
+          <a href="{{ url_for('saved') }}" {% if request.path == '/saved' %}aria-current="page"{% endif %}>Saved results</a>
+        </nav>
+      </header>
+
+      <main id="main-content">{% block content %}{% endblock %}</main>
+
+      <footer class="site-footer">
+        <span>HealthTrack AI · Educational prototype</span>
+        <span>Suggestions are not a diagnosis. Speak with a healthcare professional.</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Check your symptoms · HealthTrack AI{% endblock %}
+{% block page %}home{% endblock %}
+{% block content %}
+  <section class="intro-grid" aria-labelledby="page-title">
+    <div class="intro-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> A thoughtful first step</span>
+      <h1 id="page-title">Understand what your symptoms <em>could</em> mean.</h1>
+      <p class="intro-lede">Describe how you feel in your own words. Our educational model will show three possible conditions to help you prepare for a conversation with a healthcare professional.</p>
+      <div class="intro-points">
+        <span><span class="point-icon" aria-hidden="true">01</span> Describe</span>
+        <span><span class="point-icon" aria-hidden="true">02</span> Explore</span>
+        <span><span class="point-icon" aria-hidden="true">03</span> Save</span>
+      </div>
+    </div>
+    <div class="orb-wrap" aria-hidden="true">
+      <div class="orb orb-back"></div><div class="orb orb-front"><div class="orb-pulse"></div></div>
+      <div class="orb-caption"><span class="caption-line"></span> Clarity starts here</div>
+    </div>
+  </section>
+
+  <section class="entry-section" aria-label="Symptom checker">
+    <div class="entry-card">
+      <div class="card-heading">
+        <div>
+          <span class="section-kicker">Your symptoms</span>
+          <h2>Tell us what you're experiencing</h2>
+        </div>
+        <span class="private-badge"><span class="badge-dot"></span> No account needed</span>
+      </div>
+      <form action="{{ url_for('predict') }}" method="post" id="symptom-form" novalidate>
+        <label for="symptoms">Describe your symptoms</label>
+        <p class="field-hint" id="symptom-hint">Include the symptoms you have noticed. You can write a sentence or a short paragraph.</p>
+        <textarea id="symptoms" name="symptoms" rows="6" maxlength="2000" aria-describedby="symptom-hint{% if error %} form-error{% endif %}" {% if error %}aria-invalid="true"{% endif %} placeholder="For example: I've had a cough, sore throat, and mild fever for two days...">{{ symptoms }}</textarea>
+        {% if error %}<p class="form-error" id="form-error" role="alert">{{ error }}</p>{% endif %}
+        <div class="form-bottom">
+          <span class="input-note">At least one symptom is required.</span>
+          <button class="button button-primary" type="submit">See potential conditions</button>
+        </div>
+      </form>
+    </div>
+    <aside class="aside-card">
+      <span class="aside-icon" aria-hidden="true">✦</span>
+      <span class="section-kicker">Good to know</span>
+      <h2>Useful context, not a diagnosis.</h2>
+      <p>This tool learns from a small educational dataset. Its scores compare conditions in that dataset and cannot tell you how likely you are to have one.</p>
+      <div class="aside-divider"></div>
+      <p class="aside-small">If you are worried about your health, contact a qualified healthcare professional.</p>
+    </aside>
+  </section>
+{% endblock %}

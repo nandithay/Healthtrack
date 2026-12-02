@@ -1,0 +1,306 @@
+{
+  "audit": {
+    "classes": 22,
+    "clean_rows": 1060,
+    "exact_descriptions_across_source_splits": 1,
+    "exact_duplicate_rows_removed": 5,
+    "label_counts": {
+      "allergy": 50,
+      "arthritis": 50,
+      "bronchial asthma": 49,
+      "cervical spondylosis": 49,
+      "chicken pox": 50,
+      "common cold": 49,
+      "dengue": 50,
+      "diabetes": 50,
+      "drug reaction": 48,
+      "fungal infection": 48,
+      "gastroesophageal reflux disease": 49,
+      "hypertension": 50,
+      "impetigo": 50,
+      "jaundice": 37,
+      "malaria": 50,
+      "migraine": 42,
+      "peptic ulcer disease": 47,
+      "pneumonia": 47,
+      "psoriasis": 50,
+      "typhoid": 47,
+      "urinary tract infection": 48,
+      "varicose veins": 50
+    },
+    "largest_similarity_group": 4,
+    "similarity_groups": 1023,
+    "similarity_threshold": 0.85,
+    "source_rows": 1065,
+    "source_test_rows": 212,
+    "source_train_rows": 853
+  },
+  "cross_validation": [
+    {
+      "C": 0.3,
+      "mean_log_loss": 2.1741773210313275,
+      "mean_top_one_accuracy": 0.8006307673978007,
+      "mean_top_three_accuracy": 0.936676128496663,
+      "ngram_range": [
+        1,
+        1
+      ]
+    },
+    {
+      "C": 1.0,
+      "mean_log_loss": 1.35537802476618,
+      "mean_top_one_accuracy": 0.8897641410332398,
+      "mean_top_three_accuracy": 0.9812326643810246,
+      "ngram_range": [
+        1,
+        1
+      ]
+    },
+    {
+      "C": 3.0,
+      "mean_log_loss": 0.8309738737370679,
+      "mean_top_one_accuracy": 0.909705185572403,
+      "mean_top_three_accuracy": 0.9906348648945573,
+      "ngram_range": [
+        1,
+        1
+      ]
+    },
+    {
+      "C": 10.0,
+      "mean_log_loss": 0.5247129575697647,
+      "mean_top_one_accuracy": 0.9214630116809981,
+      "mean_top_three_accuracy": 0.991796218678715,
+      "ngram_range": [
+        1,
+        1
+      ]
+    },
+    {
+      "C": 30.0,
+      "mean_log_loss": 0.380398042342125,
+      "mean_top_one_accuracy": 0.9308199390317541,
+      "mean_top_three_accuracy": 0.991796218678715,
+      "ngram_range": [
+        1,
+        1
+      ]
+    },
+    {
+      "C": 0.3,
+      "mean_log_loss": 2.4018481664210327,
+      "mean_top_one_accuracy": 0.762012759549215,
+      "mean_top_three_accuracy": 0.8874493801956103,
+      "ngram_range": [
+        1,
+        2
+      ]
+    },
+    {
+      "C": 1.0,
+      "mean_log_loss": 1.5985987482659496,
+      "mean_top_one_accuracy": 0.8886232631317985,
+      "mean_top_three_accuracy": 0.9765583045829898,
+      "ngram_range": [
+        1,
+        2
+      ]
+    },
+    {
+      "C": 3.0,
+      "mean_log_loss": 1.0045674817764227,
+      "mean_top_one_accuracy": 0.9062168898305862,
+      "mean_top_three_accuracy": 0.9847497307682446,
+      "ngram_range": [
+        1,
+        2
+      ]
+    },
+    {
+      "C": 10.0,
+      "mean_log_loss": 0.6514440001306707,
+      "mean_top_one_accuracy": 0.9144577365599612,
+      "mean_top_three_accuracy": 0.988279152291495,
+      "ngram_range": [
+        1,
+        2
+      ]
+    },
+    {
+      "C": 30.0,
+      "mean_log_loss": 0.47528502987028526,
+      "mean_top_one_accuracy": 0.9203181604142138,
+      "mean_top_three_accuracy": 0.9906225097585274,
+      "ngram_range": [
+        1,
+        2
+      ]
+    }
+  ],
+  "held_out": {
+    "log_loss": 0.3083693517899179,
+    "per_condition": {
+      "accuracy": 0.9323671497584541,
+      "allergy": {
+        "f1-score": 0.9230769230769231,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "support": 7.0
+      },
+      "arthritis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 12.0
+      },
+      "bronchial asthma": {
+        "f1-score": 0.9,
+        "precision": 0.9,
+        "recall": 0.9,
+        "support": 10.0
+      },
+      "cervical spondylosis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 9.0
+      },
+      "chicken pox": {
+        "f1-score": 0.75,
+        "precision": 0.6428571428571429,
+        "recall": 0.9,
+        "support": 10.0
+      },
+      "common cold": {
+        "f1-score": 0.9230769230769231,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "support": 6.0
+      },
+      "dengue": {
+        "f1-score": 0.4444444444444444,
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "support": 6.0
+      },
+      "diabetes": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5.0
+      },
+      "drug reaction": {
+        "f1-score": 0.9565217391304348,
+        "precision": 0.9166666666666666,
+        "recall": 1.0,
+        "support": 11.0
+      },
+      "fungal infection": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 10.0
+      },
+      "gastroesophageal reflux disease": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 8.0
+      },
+      "hypertension": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 10.0
+      },
+      "impetigo": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 9.0
+      },
+      "jaundice": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 8.0
+      },
+      "macro avg": {
+        "f1-score": 0.9229729568774829,
+        "precision": 0.9324494949494949,
+        "recall": 0.9233405483405484,
+        "support": 207.0
+      },
+      "malaria": {
+        "f1-score": 0.9473684210526315,
+        "precision": 0.9,
+        "recall": 1.0,
+        "support": 9.0
+      },
+      "migraine": {
+        "f1-score": 0.9565217391304348,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "support": 12.0
+      },
+      "peptic ulcer disease": {
+        "f1-score": 0.896551724137931,
+        "precision": 0.8666666666666667,
+        "recall": 0.9285714285714286,
+        "support": 14.0
+      },
+      "pneumonia": {
+        "f1-score": 0.8888888888888888,
+        "precision": 0.8888888888888888,
+        "recall": 0.8888888888888888,
+        "support": 9.0
+      },
+      "psoriasis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 15.0
+      },
+      "typhoid": {
+        "f1-score": 0.7777777777777778,
+        "precision": 0.875,
+        "recall": 0.7,
+        "support": 10.0
+      },
+      "urinary tract infection": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 8.0
+      },
+      "varicose veins": {
+        "f1-score": 0.9411764705882353,
+        "precision": 1.0,
+        "recall": 0.8888888888888888,
+        "support": 9.0
+      },
+      "weighted avg": {
+        "f1-score": 0.9299182251552816,
+        "precision": 0.9354497354497353,
+        "recall": 0.9323671497584541,
+        "support": 207.0
+      }
+    },
+    "top_class_expected_calibration_error": 0.11884646587745282,
+    "top_one_accuracy": 0.9323671497584541,
+    "top_three_accuracy": 0.9903381642512077
+  },
+  "selected_settings": {
+    "C": 30.0,
+    "ngram_range": [
+      1,
+      1
+    ]
+  },
+  "split": {
+    "seed": 42,
+    "shared_similarity_groups": 0,
+    "test_rows": 207,
+    "train_rows": 853
+  }
+}

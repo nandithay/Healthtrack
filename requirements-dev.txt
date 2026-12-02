@@ -1,0 +1,3 @@
+-r requirements.txt
+pandas==2.3.3
+pytest==9.2.0
